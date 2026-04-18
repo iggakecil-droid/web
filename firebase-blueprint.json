@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for Mentors and Students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nama": { "type": "string" },
+        "email": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "role": { "type": "string", "enum": ["murid", "mentor"] }
+      },
+      "required": ["nama", "email", "whatsapp", "role"]
+    },
+    "MentorProfile": {
+      "title": "Mentor Profile",
+      "description": "Extended profile for mentors",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bio": { "type": "string" },
+        "portfolio_links": { "type": "string", "description": "JSON string or array of links" },
+        "avatar_url": { "type": "string" },
+        "is_active": { "type": "boolean" }
+      },
+      "required": ["userId", "bio", "is_active"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Mentorship course details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "mentorId": { "type": "string" },
+        "judul": { "type": "string" },
+        "deskripsi": { "type": "string" },
+        "harga": { "type": "number" },
+        "kategori": { "type": "string" },
+        "lokasi": { "type": "string" },
+        "image_url": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "mentorAvatar": { "type": "string" },
+        "mentorWhatsapp": { "type": "string" },
+        "rating": { "type": "number" },
+        "numReviews": { "type": "number" }
+      },
+      "required": ["mentorId", "judul", "harga", "kategori", "lokasi"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Course reviews from students",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "courseId": { "type": "string" },
+        "nama_murid": { "type": "string" },
+        "rating": { "type": "number" },
+        "komentar": { "type": "string" }
+      },
+      "required": ["courseId", "nama_murid", "rating"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/mentors_profile/{userId}": {
+      "schema": "MentorProfile",
+      "description": "Detailed mentor information"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Available course offerings"
+    },
+    "/courses/{courseId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews for specific courses"
+    }
+  }
+}
